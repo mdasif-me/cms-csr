@@ -1,3 +1,6 @@
+'use client';
+
+import { usePathname } from 'next/navigation';
 import * as React from 'react';
 
 import {
@@ -53,7 +56,6 @@ const data = {
         {
           title: 'Classes & Batches',
           url: '/dashboard/classes-and-batches',
-          isActive: true,
           icon: BookOpen,
         },
         {
@@ -102,6 +104,8 @@ const FallbackIcon = ({ className }: { className?: string }) => (
 );
 
 export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
+  const pathname = usePathname();
+
   return (
     <Sidebar {...props}>
       <SidebarHeader className='border-b'>
@@ -118,13 +122,20 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
               <SidebarMenu>
                 {group.items.map((item) => {
                   const IconComponent = item.icon;
+                  const isActive = pathname === item.url;
 
                   return (
                     <SidebarMenuItem key={item.title}>
-                      <SidebarMenuButton asChild isActive={item.isActive}>
+                      <SidebarMenuButton
+                        asChild
+                        isActive={isActive}
+                        className={isActive ? 'bg-primary! text-white!' : ''}
+                      >
                         <Link
                           href={item.url}
-                          className='flex items-center gap-2'
+                          className={`flex items-center gap-2 ${
+                            isActive ? 'bg-primary text-primary-foreground' : ''
+                          }`}
                         >
                           {IconComponent ? (
                             <IconComponent size={24} className='shrink-0' />
